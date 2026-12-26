@@ -1,0 +1,1973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Work Wheels | Loading-Only B2B Freight &amp; Fleet Platform</title>
+
+    <style>
+        /* CORE DESIGN SYSTEM VARIABLES FOR ROYAL BLUE & WHITE SAAS THEME */
+        :root {
+            --cream-white: #F8F9FA;         /* Clean Ice White Background */
+            --jcb-yellow: #0046E2;          /* Royal Corporate Blue Primary */
+            --jcb-yellow-hover: #0032B3;    /* Deep Royal Hover State */
+            --corporate-blue: #2F80ED;      /* Electric Blue Secondary Accent */
+            --dark-charcoal: #0B0F19;       /* Deep Midnight Obsidian Typography */
+            --pure-white: #FFFFFF;          /* Pure Studio White Card Surfaces */
+            --soft-gray: #EAEFF5;           /* Tech-Tinted Inner Fills */
+            --border-color: #D3DFEE;        /* Blueprint Outlines */
+            --success-green: #10B981;       /* Vibrant Mint Success Green */
+            --error-red: #EF4444;           /* Crimson Alert */
+            --news-purple: #7C3AED;         /* Deep Pulse Purple */
+            --dark-luxury-bg: #060913;      /* Galactic Obsidian Dark Base */
+            --dark-luxury-card: rgba(15, 23, 42, 0.85); /* Frosted Luxury Glass Overlays */
+            --text-muted: #64748B;          /* Slate Grey Subtext descriptions */
+
+            /* Support Page Overrides */
+            --core-bg: #060913;
+            --brand-primary: #0046E2;
+            --brand-secondary: #2F80ED;
+            --border-tint: rgba(211, 223, 238, 0.15);
+        }
+
+        /* RESET & MASTER CONFIGURATIONS WITH ARIAL FONT */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background-color: var(--cream-white);
+            color: var(--dark-charcoal);
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.3s ease;
+        }
+
+        /* VIEW ROUTER MECHANISM STYLES */
+        .page-view {
+            display: none;
+            width: 100%;
+        }
+
+        .page-view.active-view {
+            display: block;
+        }
+
+        /* HEADER & NAVBAR SYSTEM */
+        header {
+            background-color: var(--pure-white);
+            border-bottom: 3px solid var(--jcb-yellow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--dark-charcoal);
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            background-color: var(--jcb-yellow);
+            padding: 2px 10px;
+            border-radius: 4px;
+            color: var(--pure-white);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            font-weight: 600;
+            font-size: 15px;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--jcb-yellow);
+        }
+
+        .cta-btn {
+            background-color: var(--jcb-yellow);
+            color: var(--pure-white);
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 12px rgba(0, 70, 226, 0.2);
+            white-space: nowrap;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-2px);
+            background-color: var(--jcb-yellow-hover);
+            box-shadow: 0 6px 16px rgba(0, 70, 226, 0.3);
+        }
+
+        /* --- HOME VIEW SPECIFIC STYLES --- */
+        .hero-banner-container {
+            position: relative;
+            width: 100%;
+            padding-bottom: 84px;
+        }
+
+        .hero-image-banner {
+            width: 100%;
+            max-width: 100%;
+            overflow: hidden;
+            display: flex;
+            background: linear-gradient(125deg, #060913 0%, #0D234D 55%, #0046E2 100%);
+            min-height: 380px;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .hero-image-banner img {
+            width: 100%;
+            height: 100%;
+            min-height: 410px;
+            max-height: 480px;
+            object-fit: cover;
+            display: block;
+            opacity: 0.92;
+        }
+
+        .hero-overlay-copy {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(6, 9, 19, 0.28) 0%, rgba(6, 9, 19, 0.46) 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 58px 16px 24px;
+            color: var(--pure-white);
+            z-index: 5;
+        }
+
+        .hero-track-card {
+            width: min(66vw, 680px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .hero-track-title {
+            display: inline-block;
+            background-color: transparent;
+            color: #FFFFFF;
+            font-size: clamp(22px, 2.4vw, 30px);
+            font-weight: 800;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            padding: 4px 8px;
+            border-radius: 4px;
+            margin-bottom: 12px;
+            text-shadow: 0 2px 14px rgba(6, 9, 19, 0.72);
+        }
+
+        .hero-track-form {
+            width: 100%;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            background: #FFFFFF;
+            border: 1.5px solid #0B0F19;
+            border-radius: 14px;
+            padding: 4px 4px 4px 16px;
+            box-shadow: 0 14px 32px rgba(6, 9, 19, 0.3);
+            gap: 8px;
+        }
+
+        .hero-track-input {
+            flex: 1;
+            min-width: 0;
+            border: none;
+            outline: none;
+            background: transparent;
+            color: #0B0F19;
+            font-size: 15px;
+            font-weight: 500;
+            padding: 9px 4px;
+        }
+
+        .hero-track-input::placeholder {
+            color: #64748B;
+        }
+
+        .hero-track-btn {
+            flex-shrink: 0;
+            background-color: #D40511;
+            color: #FFFFFF;
+            border: none;
+            border-radius: 10px;
+            padding: 10px 22px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.15s ease;
+        }
+
+        .hero-track-btn:hover {
+            background-color: #B3040E;
+        }
+
+        .hero-track-btn:active {
+            transform: scale(0.98);
+        }
+
+        .hero-track-feedback {
+            margin-top: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #FFFFFF;
+            background: rgba(6, 9, 19, 0.78);
+            padding: 5px 12px;
+            border-radius: 6px;
+            display: none;
+            max-width: 100%;
+        }
+
+        .hero-pill {
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+            display: inline-block;
+        }
+
+        .hero-floating-card {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translate(-50%, 50%);
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 16px 20px;
+            box-shadow: 0 10px 30px rgba(11, 15, 25, 0.1);
+            width: 90%;
+            max-width: 820px;
+            z-index: 99;
+        }
+
+        .card-city-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--dark-charcoal);
+        }
+
+        .city-dropdown {
+            border: none;
+            background: transparent;
+            font-weight: 800;
+            color: var(--jcb-yellow);
+            font-size: 14px;
+            cursor: pointer;
+            outline: none;
+        }
+
+        .card-services-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+        }
+
+        .service-box {
+            background: var(--pure-white);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 10px 6px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .service-box:hover {
+            border-color: var(--jcb-yellow);
+            transform: translateY(-2px);
+        }
+
+        .service-box.active {
+            border: 2px solid var(--jcb-yellow);
+            background-color: #F0F5FF;
+        }
+
+        .service-emoji {
+            display: inline-block;
+            filter: drop-shadow(0px 4px 6px rgba(0, 0, 0, 0.15)) drop-shadow(0px 8px 16px rgba(0, 0, 0, 0.1));
+            transition: transform 0.3s ease;
+            font-size: 26px;
+            margin-bottom: 4px;
+        }
+
+        .service-box:hover .service-emoji {
+            transform: scale(1.1);
+        }
+
+        .service-text {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--dark-charcoal);
+        }
+
+        .service-box.estimate-action-btn {
+            background-color: var(--dark-charcoal);
+            border-color: var(--dark-charcoal);
+        }
+
+        .service-box.estimate-action-btn .service-emoji,
+        .service-box.estimate-action-btn .service-text {
+            color: var(--pure-white);
+        }
+
+        .service-box.estimate-action-btn:hover {
+            background-color: #1A2333;
+        }
+
+        .booking-box {
+            background: var(--pure-white);
+            padding: 32px;
+            border-radius: 14px;
+            box-shadow: 0 20px 40px rgba(11, 15, 25, 0.04);
+            border: 1px solid var(--border-color);
+        }
+
+        .booking-box h3 {
+            margin-bottom: 18px;
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--dark-charcoal);
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 11px;
+            font-weight: 700;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            letter-spacing: 0.5px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            background-color: #FAFAFA;
+            font-size: 14px;
+            outline: none;
+            font-weight: 500;
+            transition: border 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border: 2px solid var(--jcb-yellow);
+            background-color: var(--pure-white);
+        }
+
+        .section-title {
+            text-align: center;
+            margin: 70px 0 35px 0;
+            font-size: 34px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        /* HORIZONTAL SCROLLING CATEGORY CAROUSEL */
+        .fleet-carousel-shell {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .fleet-carousel-track {
+            display: flex;
+            gap: 20px;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            padding: 6px 4px 18px;
+            scrollbar-width: thin;
+            scrollbar-color: var(--jcb-yellow) var(--soft-gray);
+        }
+
+        .fleet-carousel-track::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .fleet-carousel-track::-webkit-scrollbar-track {
+            background: var(--soft-gray);
+            border-radius: 999px;
+        }
+
+        .fleet-carousel-track::-webkit-scrollbar-thumb {
+            background: var(--jcb-yellow);
+            border-radius: 999px;
+        }
+
+        .scroll-service-card {
+            flex: 0 0 285px;
+            min-height: 315px;
+            border-radius: 26px;
+            padding: 24px 22px;
+            color: var(--pure-white);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            scroll-snap-align: start;
+            cursor: pointer;
+            border: none;
+            text-align: left;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 14px 28px rgba(11, 15, 25, 0.14);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .scroll-service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 36px rgba(11, 15, 25, 0.22);
+        }
+
+        .scroll-card-pill {
+            display: inline-flex;
+            align-items: center;
+            align-self: flex-start;
+            background: rgba(255, 255, 255, 0.22);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            color: var(--pure-white);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 6px 14px;
+            border-radius: 999px;
+        }
+
+        .scroll-card-title {
+            font-size: 26px;
+            font-weight: 800;
+            line-height: 1.18;
+            letter-spacing: -0.4px;
+            margin-top: 22px;
+            margin-bottom: auto;
+        }
+
+        .scroll-card-arrow {
+            width: 56px;
+            height: 38px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.24);
+            border: 1px solid rgba(255, 255, 255, 0.32);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 19px;
+            font-weight: 700;
+            color: var(--pure-white);
+            margin-top: 24px;
+        }
+
+        .scroll-card-grad-1 {
+            background: radial-gradient(circle at 75% 58%, #B91C5C 0%, #6D28D9 52%, #7C3AED 100%);
+        }
+
+        .scroll-card-grad-2 {
+            background: radial-gradient(circle at 65% 75%, #059669 0%, #0F766E 45%, #0F2942 100%);
+        }
+
+        .scroll-card-grad-3 {
+            background: radial-gradient(circle at 58% 72%, #1D4ED8 0%, #9D174D 52%, #701A75 100%);
+        }
+
+        .scroll-card-grad-4 {
+            background: radial-gradient(circle at 72% 68%, #0284C7 0%, #0046E2 55%, #060913 100%);
+        }
+
+        .scroll-card-grad-5 {
+            background: radial-gradient(circle at 70% 65%, #D97706 0%, #9A3412 52%, #0F172A 100%);
+        }
+
+        .stats-section {
+            background: radial-gradient(circle at 50% 100%, #0C152B, var(--dark-luxury-bg));
+            color: var(--pure-white);
+            padding: 90px 20px;
+            margin-top: 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stats-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .stats-header h2 {
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 50px;
+            max-width: 760px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.25;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 24px;
+            margin-bottom: 55px;
+        }
+
+        .stat-card {
+            background: var(--dark-luxury-card);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            padding: 34px 24px;
+            border-radius: 16px;
+        }
+
+        .stat-number {
+            font-size: 38px;
+            font-weight: 800;
+            color: var(--pure-white);
+            margin-bottom: 8px;
+            display: inline-block;
+        }
+
+        .stat-number-suffix {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--corporate-blue);
+        }
+
+        .stat-title {
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: #CBD5E1;
+            font-weight: 600;
+        }
+
+        .trust-block {
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        .trust-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 38px;
+            border-radius: 20px;
+            text-align: left;
+        }
+
+        .featured-label {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--corporate-blue);
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .brand-logo-text {
+            font-size: 22px;
+            font-weight: 700;
+            color: #FFF;
+            margin-bottom: 14px;
+        }
+
+        .trust-quote {
+            font-size: 18px;
+            line-height: 1.6;
+            color: #E2E8F0;
+            font-style: italic;
+        }
+
+        .faq-section {
+            max-width: 850px;
+            margin: 80px auto;
+            padding: 0 20px;
+        }
+
+        .faq-title {
+            text-align: center;
+            margin-bottom: 36px;
+            font-size: 32px;
+            font-weight: 800;
+        }
+
+        .faq-accordion {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .faq-item-premium {
+            background-color: var(--pure-white);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .faq-question-premium {
+            padding: 18px 20px;
+            font-weight: 600;
+            font-size: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .faq-answer-premium {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+            color: var(--text-muted);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .faq-item-premium.active .faq-answer-premium {
+            max-height: 260px;
+            padding: 18px 20px;
+            border-top: 1px solid var(--border-color);
+            background-color: #FAFCFF;
+        }
+
+        .faq-icon-premium {
+            font-weight: bold;
+            font-size: 18px;
+            color: var(--jcb-yellow);
+        }
+
+        .category-layout {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 1.15fr 1.85fr;
+            gap: 36px;
+            align-items: start;
+        }
+
+        .weight-badge {
+            background-color: var(--dark-charcoal);
+            color: var(--pure-white);
+            border-left: 3px solid var(--jcb-yellow);
+            padding: 6px 14px;
+            border-radius: 4px;
+            font-weight: 700;
+            display: inline-block;
+            margin: 12px 0 18px;
+            font-size: 13px;
+        }
+
+        .sub-vehicle-card {
+            background-color: var(--pure-white);
+            border: 1px solid var(--border-color);
+            padding: 18px;
+            border-radius: 8px;
+            margin-top: 12px;
+        }
+
+        .sub-vehicle-card h4 {
+            font-size: 17px;
+            margin-bottom: 4px;
+        }
+
+        #categorySubViewContainer {
+            display: none;
+        }
+
+        .dispatch-result {
+            margin-top: 16px;
+            padding: 14px;
+            border-radius: 8px;
+            background: #F0F5FF;
+            border: 1px solid var(--border-color);
+            font-size: 13px;
+            line-height: 1.5;
+            display: none;
+        }
+
+        /* ENTERPRISE & SUPPORT SECTIONS */
+        .hero-banner-fluid {
+            background: radial-gradient(circle at 100% 0%, var(--corporate-blue) 0%, var(--jcb-yellow) 70%, var(--dark-luxury-bg) 100%);
+            color: var(--pure-white);
+            padding: 80px 20px;
+        }
+
+        .hero-layout-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .hero-text-panel h1 {
+            font-size: 42px;
+            font-weight: 800;
+            line-height: 1.2;
+            margin: 14px 0 18px;
+        }
+
+        .hero-form-panel {
+            background-color: var(--pure-white);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 32px;
+            color: var(--dark-charcoal);
+        }
+
+        .hero-form-panel h3 {
+            font-size: 20px;
+            margin-bottom: 18px;
+        }
+
+        /* Google OAuth button & divider for Enterprise Desk */
+        .google-auth-btn {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 11px 14px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: var(--pure-white);
+            color: var(--dark-charcoal);
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .google-auth-btn:hover {
+            background: #F8FAFC;
+            border-color: var(--jcb-yellow);
+        }
+
+        .google-badge {
+            width: 20px;
+            height: 20px;
+            border-radius: 999px;
+            background: var(--jcb-yellow);
+            color: var(--pure-white);
+            font-size: 12px;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .auth-divider {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 14px 0;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .auth-divider::before,
+        .auth-divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: var(--border-color);
+        }
+
+        .form-input-group {
+            margin-bottom: 14px;
+        }
+
+        .form-input-group label {
+            display: block;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .form-input-group input {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        /* Redesigned Driver Split-Hero & Attach Vehicle Now Form */
+        .driver-hero-banner {
+            background: radial-gradient(circle at 100% 0%, var(--corporate-blue) 0%, var(--jcb-yellow) 68%, var(--dark-luxury-bg) 100%);
+            color: var(--pure-white);
+            padding: 72px 20px;
+        }
+
+        .driver-attach-card {
+            background-color: var(--pure-white);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 28px 26px;
+            color: var(--dark-charcoal);
+            box-shadow: 0 20px 44px rgba(6, 9, 19, 0.24);
+        }
+
+        .driver-attach-card h3 {
+            font-size: 24px;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 20px;
+            color: var(--dark-charcoal);
+        }
+
+        .driver-field {
+            margin-bottom: 14px;
+        }
+
+        .driver-field label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #475569;
+            margin-bottom: 6px;
+        }
+
+        .driver-field input,
+        .driver-field select {
+            width: 100%;
+            height: 46px;
+            padding: 0 14px;
+            border: 1px solid #CBD5E1;
+            border-radius: 6px;
+            background-color: var(--pure-white);
+            color: var(--dark-charcoal);
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .driver-field input:focus,
+        .driver-field select:focus {
+            border-color: var(--jcb-yellow);
+            box-shadow: 0 0 0 3px rgba(0, 70, 226, 0.12);
+        }
+
+        .driver-phone-box {
+            display: flex;
+            align-items: center;
+            height: 46px;
+            border: 1px solid #CBD5E1;
+            border-radius: 6px;
+            background-color: var(--pure-white);
+            padding: 0 12px;
+            gap: 6px;
+        }
+
+        .driver-phone-box:focus-within {
+            border-color: var(--jcb-yellow);
+            box-shadow: 0 0 0 3px rgba(0, 70, 226, 0.12);
+        }
+
+        .driver-phone-prefix {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--dark-charcoal);
+            white-space: nowrap;
+        }
+
+        .driver-phone-box input {
+            border: none !important;
+            box-shadow: none !important;
+            height: 100%;
+            padding: 0 4px;
+            flex: 1;
+            min-width: 0;
+        }
+
+        .driver-two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .driver-register-btn {
+            width: 100%;
+            height: 50px;
+            margin-top: 6px;
+            border: none;
+            border-radius: 6px;
+            background-color: #1D6BFF;
+            color: var(--pure-white);
+            font-size: 16px;
+            font-weight: 800;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow: 0 8px 18px rgba(29, 107, 255, 0.28);
+            transition: background-color 0.2s ease, transform 0.15s ease;
+        }
+
+        .driver-register-btn:hover {
+            background-color: var(--jcb-yellow-hover);
+            transform: translateY(-1px);
+        }
+
+        .driver-status-msg {
+            margin-top: 12px;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--jcb-yellow);
+            min-height: 18px;
+        }
+
+        .driver-highlights-list {
+            margin-top: 18px;
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            font-size: 15px;
+            color: #E2E8F0;
+        }
+
+        .enterprise-grid {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .enterprise-card {
+            background: var(--pure-white);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 26px;
+        }
+
+        .enterprise-card h3 {
+            font-size: 19px;
+            margin-bottom: 10px;
+        }
+
+        .enterprise-card p {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.55;
+        }
+
+        .hero-switchboard {
+            padding: 80px 20px;
+            text-align: center;
+            background: radial-gradient(circle at 50% 10%, #111A2E 0%, var(--core-bg) 70%);
+            color: #FFFFFF;
+        }
+
+        .hero-switchboard h1 {
+            font-size: 44px;
+            font-weight: 800;
+            margin-bottom: 14px;
+        }
+
+        .switchboard-grid {
+            max-width: 1200px;
+            margin: 40px auto 0;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+
+        .gateway-card {
+            background-color: var(--pure-white);
+            color: var(--dark-charcoal);
+            border-radius: 16px;
+            padding: 28px;
+            text-align: left;
+        }
+
+        .gateway-card h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .gateway-card p {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        .blog-grid {
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .blog-card {
+            background: var(--pure-white);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 26px;
+        }
+
+        .blog-card span {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--jcb-yellow);
+            margin-bottom: 8px;
+        }
+
+        .blog-card h3 {
+            font-size: 19px;
+            margin-bottom: 10px;
+        }
+
+        .blog-card p {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: var(--dark-luxury-bg);
+            color: #E2E8F0;
+            padding: 70px 20px 30px;
+            border-top: 4px solid var(--jcb-yellow);
+            margin-top: 80px;
+        }
+
+        .footer-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.5fr repeat(4, 1fr);
+            gap: 32px;
+            padding-bottom: 40px;
+        }
+
+        .footer-col h4 {
+            color: var(--pure-white);
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 18px;
+            text-transform: uppercase;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 10px;
+            font-size: 13px;
+            color: #94A3B8;
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+            font-size: 12px;
+            color: #64748B;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding-top: 22px;
+        }
+
+        @media (max-width: 900px) {
+            .hero-layout-grid,
+            .category-layout,
+            .switchboard-grid,
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .driver-two-col {
+                grid-template-columns: 1fr;
+            }
+            .hero-banner-container {
+                padding-bottom: 0;
+            }
+            .hero-overlay-copy {
+                padding: 40px 14px 16px;
+            }
+            .hero-track-card {
+                width: 92%;
+            }
+            .hero-track-form {
+                flex-direction: row;
+                align-items: center;
+                border-radius: 12px;
+                padding: 4px 4px 4px 12px;
+                gap: 6px;
+            }
+            .hero-track-input {
+                padding: 8px 4px;
+                font-size: 14px;
+            }
+            .hero-track-btn {
+                width: auto;
+                padding: 9px 16px;
+                font-size: 13px;
+            }
+            .hero-floating-card {
+                position: relative;
+                bottom: auto;
+                left: auto;
+                transform: none;
+                width: 95%;
+                margin: 12px auto 20px;
+            }
+            .card-services-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .service-box.estimate-action-btn {
+                grid-column: span 2;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- GLOBAL NAVBAR -->
+    <header>
+        <div class="nav-container">
+            <div class="logo" onclick="switchView('homeView')" title="Return to Work Wheels Homepage">work <span>wheels</span></div>
+            <nav class="nav-links" aria-label="Primary navigation">
+                <a id="nav-home" onclick="switchView('homeView')">Home</a>
+                <a id="nav-enterprise" class="active" onclick="switchView('enterpriseView')">Enterprise</a>
+                <a id="nav-blog" onclick="switchView('blogView')">Blog</a>
+                <a id="nav-driver" onclick="switchView('driverView')">Driver</a>
+                <a id="nav-mechanic" onclick="switchView('mechanicView')">Mechanic</a>
+                <a id="nav-about" onclick="switchView('aboutView')">About Us</a>
+                <a id="nav-support" onclick="switchView('supportView')">Support</a>
+            </nav>
+            <button class="cta-btn" id="headerCtaBtn" onclick="handleHeaderCtaAction()">Book Services</button>
+        </div>
+    </header>
+
+    <!-- HOME PAGE VIEW -->
+    <main id="homeView" class="page-view active-view">
+        <div class="hero-banner-container">
+            <div class="hero-image-banner">
+                <img
+                    src="watermarked_img_18358380480345689029.png"
+                    onerror="this.onerror=null;this.src='https://placehold.co/1600x520/0D234D/FFFFFF?text=Industrial+Plant+%26+Commercial+Truck+Loading+Engagement';"
+                    alt="Golden-hour industrial logistics hub with commercial trucks and operations team"
+                >
+                <div class="hero-overlay-copy">
+                    <div class="hero-track-card">
+                        <h2 class="hero-track-title">Track Your Shipment</h2>
+                        <form class="hero-track-form" onsubmit="handleHeroTrackSubmit(event)">
+                            <input
+                                type="text"
+                                id="heroTrackingInput"
+                                class="hero-track-input"
+                                placeholder="Enter your tracking number(s)"
+                                aria-label="Enter your tracking number(s)"
+                            >
+                            <button type="submit" class="hero-track-btn">Track</button>
+                        </form>
+                        <div id="heroTrackingFeedback" class="hero-track-feedback" role="status" aria-live="polite"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-floating-card">
+                <div class="card-city-header">
+                    <div>
+                        <span class="city-label">Location:</span>
+                        <select class="city-dropdown" id="hubSelect" aria-label="Select industrial hub">
+                            <option value="Delhi NCR">Delhi NCR</option>
+                            <option value="Ahmedabad">Ahmedabad</option>
+                            <option value="Mumbai">Mumbai</option>
+                            <option value="Bengaluru">Bengaluru</option>
+                            <option value="Chennai">Chennai</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="card-services-grid">
+                    <div class="service-box active" onclick="triggerServiceSelect('truck-loading', this)">
+                        <span class="service-emoji" aria-hidden="true">
+                            <svg width="28" height="28" viewBox="0 0 36 36" fill="none">
+                                <rect x="2" y="10" width="21" height="14" rx="2" fill="#0046E2"/>
+                                <path d="M23 14H29.5L34 19.5V24H23V14Z" fill="#2F80ED"/>
+                                <circle cx="10" cy="26" r="4" fill="#0B0F19" stroke="#FFFFFF" stroke-width="1.5"/>
+                                <circle cx="28" cy="26" r="4" fill="#0B0F19" stroke="#FFFFFF" stroke-width="1.5"/>
+                            </svg>
+                        </span>
+                        <span class="service-text">Truck</span>
+                    </div>
+
+                    <div class="service-box" onclick="triggerServiceSelect('frozen-vehicles', this)">
+                        <span class="service-emoji">❄️</span>
+                        <span class="service-text">Frozen Product Vehicles</span>
+                    </div>
+
+                    <div class="service-box" onclick="triggerServiceSelect('packers-movers', this)">
+                        <span class="service-emoji">📦</span>
+                        <span class="service-text">Packers &amp; Movers</span>
+                    </div>
+
+                    <div class="service-box" onclick="triggerServiceSelect('heavy-loading', this)">
+                        <span class="service-emoji">🚛</span>
+                        <span class="service-text">Heavy Haulage</span>
+                    </div>
+
+                    <div class="service-box estimate-action-btn" onclick="showCategorySection('truck-loading')">
+                        <span class="service-emoji">→</span>
+                        <span class="service-text">Estimate</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- DYNAMIC LOADING DISPATCH CONSOLE -->
+        <div id="categorySubViewContainer">
+            <div class="category-layout">
+                <div class="booking-box">
+                    <h3 id="catBoxTitle">Loading Dispatch Console</h3>
+                    <div class="form-group">
+                        <label for="catPickup">Pickup Plant / Hub</label>
+                        <input type="text" id="catPickup" value="Gurugram Industrial Hub">
+                    </div>
+                    <div class="form-group">
+                        <label for="catDrop">Drop Warehouse / Corridor</label>
+                        <input type="text" id="catDrop" value="NH-48 Logistics Park">
+                    </div>
+                    <div class="form-group">
+                        <label for="catPayload">Cargo Payload (KG)</label>
+                        <input type="number" id="catPayload" value="1800" min="100">
+                    </div>
+                    <button class="cta-btn" style="width:100%; padding:12px;" onclick="generateLoadingEstimate()">Generate Loading Estimate</button>
+                    <div class="dispatch-result" id="dispatchResultBox"></div>
+                </div>
+                <div id="categoryContentPanel"></div>
+            </div>
+        </div>
+
+        <!-- HORIZONTAL SCROLLING CATEGORY CAROUSEL -->
+        <h2 class="section-title" id="section-categories">Loading Categories &amp; Fleet Solutions</h2>
+        <section class="fleet-carousel-shell" aria-label="Scrolling loading categories">
+            <div class="fleet-carousel-track" id="fleetCarouselTrack">
+                <button type="button" class="scroll-service-card scroll-card-grad-1" onclick="showCategorySection('truck-loading')">
+                    <span class="scroll-card-pill">Work Wheels Enterprise</span>
+                    <div class="scroll-card-title">Streamlining plant loading to drive supply growth</div>
+                    <span class="scroll-card-arrow" aria-hidden="true">→</span>
+                </button>
+
+                <button type="button" class="scroll-service-card scroll-card-grad-2" onclick="switchView('enterpriseView')">
+                    <span class="scroll-card-pill">API Integration</span>
+                    <div class="scroll-card-title">Automate the loading of your goods by integrating our APIs</div>
+                    <span class="scroll-card-arrow" aria-hidden="true">→</span>
+                </button>
+
+                <button type="button" class="scroll-service-card scroll-card-grad-3" onclick="showCategorySection('frozen-vehicles')">
+                    <span class="scroll-card-pill">Frozen Vehicles</span>
+                    <div class="scroll-card-title">Reliable cold-chain loading for perishable cargo</div>
+                    <span class="scroll-card-arrow" aria-hidden="true">→</span>
+                </button>
+
+                <button type="button" class="scroll-service-card scroll-card-grad-4" onclick="showCategorySection('heavy-loading')">
+                    <span class="scroll-card-pill">Trucks</span>
+                    <div class="scroll-card-title">Hassle-free goods loading up to 2500 kg+</div>
+                    <span class="scroll-card-arrow" aria-hidden="true">→</span>
+                </button>
+
+                <button type="button" class="scroll-service-card scroll-card-grad-5" onclick="showCategorySection('packers-movers')">
+                    <span class="scroll-card-pill">Packers &amp; Movers</span>
+                    <div class="scroll-card-title">Commercial palletised &amp; warehouse loading runs</div>
+                    <span class="scroll-card-arrow" aria-hidden="true">→</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- METRICS & TRUST -->
+        <section class="stats-section">
+            <div class="stats-container">
+                <div class="stats-header">
+                    <h2>Built for Product-Based Industries &amp; Independent Truck Owners</h2>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span class="stat-number">10000</span><span class="stat-number-suffix">+</span>
+                        <div class="stat-title">Industrial Hubs</div>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">1</span><span class="stat-number-suffix"> Lakh+</span>
+                        <div class="stat-title">Driver Partners</div>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">100</span><span class="stat-number-suffix">%</span>
+                        <div class="stat-title">Loading-Only Scope</div>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">100</span><span class="stat-number-suffix">+</span>
+                        <div class="stat-title">Trips</div>
+                    </div>
+                </div>
+                <div class="trust-block">
+                    <div class="trust-card">
+                        <div class="featured-label">Platform Architecture</div>
+                        <div class="brand-logo-text">Direct Shipper-to-Fleet Matching</div>
+                        <p class="trust-quote" style="font-size:26px; font-style:normal; font-weight:700; line-height:1.45; color:#FFFFFF;">"Work Wheels eliminates empty return legs and broker delays by pairing verified loading trucks with scheduled industrial dispatches."</p>
+                        <p style="margin-top:16px; font-size:16px; line-height:1.7; color:#CBD5E1;">Designed for steel plants, cement mills, FMCG warehouses, chemical manufacturers, and commercial fleet owners, our loading-only workflow aligns vehicle payload specs, axle configurations, weighbridge slips, e-Way Bill references, and return-corridor availability in one operational view.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section class="faq-section">
+            <h2 class="faq-title">Frequently Asked Questions</h2>
+            <div class="faq-accordion">
+                <div class="faq-item-premium active">
+                    <div class="faq-question-premium">How do I find a verified return load for an empty truck after unloading in another state? <span class="faq-icon-premium" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></span></div>
+                    <div class="faq-answer-premium">Select your current hub in the Location selector, open the corresponding loading category, and compare industrial dispatches matching your axle count, payload limit, and e-Way Bill readiness before accepting.</div>
+                </div>
+                <div class="faq-item-premium">
+                    <div class="faq-question-premium">What documents are required for industrial loading and interstate e-Way Bill compliance? <span class="faq-icon-premium" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></span></div>
+                    <div class="faq-answer-premium">Shippers and fleet owners must keep GST invoices, valid e-Way Bill numbers, vehicle RC, insurance, fitness certificates, and applicable permits ready; Work Wheels platform IDs never replace statutory records.</div>
+                </div>
+                <div class="faq-item-premium">
+                    <div class="faq-question-premium">How do I choose between a 32ft multi-axle container, flatbed trailer, or frozen reefer truck? <span class="faq-icon-premium" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></span></div>
+                    <div class="faq-answer-premium">Match cargo dimensions and compliance first: flatbeds suit steel coils and structural bars, containers protect palletised FMCG cartons, and reefer/frozen units maintain temperature-controlled pharma or dairy loads.</div>
+                </div>
+                <div class="faq-item-premium">
+                    <div class="faq-question-premium">Can product-based industries book recurring plant-to-warehouse loading slots? <span class="faq-icon-premium" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></span></div>
+                    <div class="faq-answer-premium">Yes. Use the Enterprise tab to request dedicated loading windows, pre-paid freight balances, weighbridge checkpoints, and multi-warehouse operator access.</div>
+                </div>
+                <div class="faq-item-premium">
+                    <div class="faq-question-premium">What happens if a loaded truck faces a breakdown or tyre issue on a highway corridor? <span class="faq-icon-premium">+</span></div>
+                    <div class="faq-answer-premium">Open the Mechanic tab to log a breakdown ticket with your hub, vehicle class, and issue type so roadside mechanical and cargo-security coordination can be dispatched.</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ENTERPRISE VIEW -->
+    <main id="enterpriseView" class="page-view">
+        <div class="hero-banner-fluid">
+            <div class="hero-layout-grid">
+                <div class="hero-text-panel">
+                    <span class="hero-pill">Work Wheels Enterprise</span>
+                    <h1>Centralised Loading Contracts &amp; API Dispatch</h1>
+                    <p>Manage recurring plant dispatches, pre-paid freight wallets, and multi-warehouse access from one portal.</p>
+                </div>
+                <div class="hero-form-panel" id="contactForm">
+                    <h3>Request Enterprise Loading Desk</h3>
+                    <button type="button" class="google-auth-btn" onclick="handleContinueWithGoogle()">
+                        <span class="google-badge" aria-hidden="true">G</span>
+                        <span>Continue with Google</span>
+                    </button>
+                    <div class="auth-divider"><span>or enter details</span></div>
+                    <form id="enterpriseDeskForm" onsubmit="handleEnterpriseSubmit(event)" novalidate>
+                        <div class="form-input-group">
+                            <label for="entName">Contact Name*</label>
+                            <input type="text" id="entName" required placeholder="Enter your name">
+                        </div>
+                        <div class="form-input-group">
+                            <label for="entEmail">Gmail / Work Email*</label>
+                            <input type="email" id="entEmail" required placeholder="name@gmail.com">
+                        </div>
+                        <div class="form-input-group">
+                            <label for="entCompany">Company Name*</label>
+                            <input type="text" id="entCompany" required placeholder="Enter your company name">
+                        </div>
+                        <div class="form-input-group">
+                            <label for="entPhone">Phone Number*</label>
+                            <input type="tel" id="entPhone" required placeholder="Enter your phone number">
+                        </div>
+                        <button type="submit" class="cta-btn" style="width:100%;">Submit Request</button>
+                        <p id="entStatus" role="status" aria-live="polite" style="margin-top:10px; font-size:12px; color:var(--jcb-yellow); font-weight:700;"></p>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="enterprise-grid">
+            <div class="enterprise-card">
+                <h3>Plant-to-Hub SLAs</h3>
+                <p>Dedicated truck allocation for daily outbound loading windows and weighbridge compliance.</p>
+            </div>
+            <div class="enterprise-card">
+                <h3>Frozen Chain Controls</h3>
+                <p>Reefer vehicle assignment for temperature-sensitive food and pharmaceutical shipments.</p>
+            </div>
+            <div class="enterprise-card">
+                <h3>Return-Load Visibility</h3>
+                <p>Reduce per-tonne freight cost by pairing outbound loads with verified backhaul trucks.</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- BLOG VIEW -->
+    <main id="blogView" class="page-view">
+        <div class="hero-switchboard">
+            <h1>Freight &amp; Fleet Blog</h1>
+            <p style="color:#CBD5E1; max-width:640px; margin:0 auto;">Practical guides on return-load economics, weighbridge reconciliation, cold-chain loading, and highway compliance.</p>
+        </div>
+        <div class="blog-grid">
+            <article class="blog-card">
+                <span>Fleet Utilisation</span>
+                <h3>Cutting Empty Return Miles on NH-48</h3>
+                <p>How matching outbound steel or FMCG dispatches with verified backhaul cargo improves monthly truck owner margins.</p>
+            </article>
+            <article class="blog-card">
+                <span>Compliance</span>
+                <h3>Linking e-Way Bills to Gate Loading</h3>
+                <p>Reducing detention delays at factory gates by verifying payload limits and invoice references prior to dispatch.</p>
+            </article>
+            <article class="blog-card">
+                <span>Cold Chain</span>
+                <h3>Pre-Cooling Standards for Frozen Vehicles</h3>
+                <p>Checklist items for dairy, seafood, and pharma shippers before loading insulated or reefer units.</p>
+            </article>
+        </div>
+    </main>
+
+    <!-- REDESIGNED DRIVER VIEW (Enterprise Split-Hero + Attach Vehicle Now) -->
+    <main id="driverView" class="page-view">
+        <div class="driver-hero-banner">
+            <div class="hero-layout-grid">
+                <div class="hero-text-panel">
+                    <span class="hero-pill">Work Wheels Driver Partners</span>
+                    <h1>Consistent Plant Loads &amp; Verified Return Trips</h1>
+                    <p>Attach your commercial vehicle directly to industrial loading corridors with transparent dispatch windows and consent-based GPS.</p>
+                    <ul class="driver-highlights-list">
+                        <li>• Direct shipper-to-fleet loading assignments across 10,000+ hubs</li>
+                        <li>• Faster backhaul matching to cut empty return kilometres</li>
+                        <li>• Clear dock timings, e-Way Bill readiness &amp; 24/7 breakdown support</li>
+                    </ul>
+                </div>
+
+                <div class="driver-attach-card" id="driverAttachCard">
+                    <h3>Attach Vehicle Now</h3>
+                    <form id="driverAttachForm" onsubmit="handleDriverAttachSubmit(event)" novalidate>
+                        <div class="driver-field">
+                            <label for="drvAttachName">Name</label>
+                            <input type="text" id="drvAttachName" placeholder="Enter your name" required>
+                        </div>
+
+                        <div class="driver-field">
+                            <label for="drvAttachMobile">Mobile Number</label>
+                            <div class="driver-phone-box">
+                                <span class="driver-phone-prefix">+91 -</span>
+                                <input
+                                    type="tel"
+                                    id="drvAttachMobile"
+                                    inputmode="numeric"
+                                    maxlength="10"
+                                    placeholder="Enter mobile number"
+                                    required
+                                >
+                            </div>
+                        </div>
+
+                        <div class="driver-two-col">
+                            <div class="driver-field">
+                                <label for="drvAttachCity">City</label>
+                                <select id="drvAttachCity" required>
+                                    <option value="BANGALORE" selected>BANGALORE</option>
+                                    <option value="DELHI NCR">DELHI NCR</option>
+                                    <option value="AHMEDABAD">AHMEDABAD</option>
+                                    <option value="MUMBAI">MUMBAI</option>
+                                    <option value="CHENNAI">CHENNAI</option>
+                                </select>
+                            </div>
+
+                            <div class="driver-field">
+                                <label for="drvAttachVehicle">Vehicle</label>
+                                <select id="drvAttachVehicle" required>
+                                    <option value="" disabled selected>SELECT VEHICLE</option>
+                                    <option value="LCV / Cargo Loader">LCV / Cargo Loader</option>
+                                    <option value="MCV / Container Truck">MCV / Container Truck</option>
+                                    <option value="HCV / Multi-Axle">HCV / Multi-Axle</option>
+                                    <option value="Flatbed / Heavy Haulage">Flatbed / Heavy Haulage</option>
+                                    <option value="Frozen / Reefer Unit">Frozen / Reefer Unit</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="driver-field">
+                            <label for="drvAttachSource">Source</label>
+                            <select id="drvAttachSource" required>
+                                <option value="" disabled selected>WHERE DID YOU HEAR ABOUT US?</option>
+                                <option value="Google Search">Google Search</option>
+                                <option value="Fleet Owner Referral">Fleet Owner Referral</option>
+                                <option value="YouTube / Instagram">YouTube / Instagram</option>
+                                <option value="LinkedIn">LinkedIn</option>
+                                <option value="Hub / Highway Desk">Hub / Highway Desk</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="driver-register-btn">REGISTER</button>
+                        <p id="drvAttachStatus" class="driver-status-msg" role="status" aria-live="polite"></p>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="enterprise-grid">
+            <div class="enterprise-card">
+                <h3>Assigned Vehicle &amp; Load</h3>
+                <p>Review payload limits, pickup dock timings, and e-Way Bill references before gate entry.</p>
+            </div>
+            <div class="enterprise-card">
+                <h3>Consent-Based GPS &amp; POD</h3>
+                <p>Start and complete trips with explicit consent toggles, loading photos, and receiver OTP confirmation.</p>
+            </div>
+            <div class="enterprise-card">
+                <h3>Statutory Document Check</h3>
+                <p>Platform IDs support dispatch tracking while original RC, insurance, fitness, and RTO permits remain mandatory.</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- MECHANIC VIEW -->
+    <main id="mechanicView" class="page-view">
+        <div class="hero-switchboard">
+            <h1>Highway Mechanic &amp; Breakdown Desk</h1>
+            <p style="color:#CBD5E1; max-width:640px; margin:0 auto;">Dedicated mechanical assistance for commercial trucks, trailers, and frozen-cargo units.</p>
+            <div class="switchboard-grid">
+                <div class="gateway-card">
+                    <h3>Tyre, Brake &amp; Axle Support</h3>
+                    <p>Corridor-level fitment coordination for LCV, MCV, HCV, and multi-axle loading vehicles.</p>
+                </div>
+                <div class="gateway-card">
+                    <h3>Reefer &amp; Electrical Diagnostics</h3>
+                    <p>Priority fault escalation for temperature-controlled units carrying sensitive industrial loads.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ABOUT US VIEW -->
+    <main id="aboutView" class="page-view">
+        <div class="hero-switchboard">
+            <h1>About Work Wheels</h1>
+            <p style="color:#CBD5E1; max-width:720px; margin:0 auto;">India's loading-only B2B logistics and commercial fleet ecosystem connecting product-based industries directly with verified truck owners.</p>
+            <div class="switchboard-grid">
+                <div class="gateway-card">
+                    <h3>Direct Shipper-to-Fleet Matching</h3>
+                    <p>We eliminate empty return legs and broker delays by pairing verified loading trucks with scheduled industrial dispatches across major hubs.</p>
+                </div>
+                <div class="gateway-card">
+                    <h3>Compliance &amp; ID Architecture</h3>
+                    <p>Platform IDs (OWN, VEH, DRV, SHP, TRP, WBG) support operational tracking while keeping GST invoices, e-Way Bills, and RTO documents mandatory.</p>
+                </div>
+            </div>
+        </div>
+        <div class="enterprise-grid">
+            <div class="enterprise-card">
+                <h3>10,000+ Industrial Hubs</h3>
+                <p>Built for steel plants, cement mills, FMCG warehouses, chemical manufacturers, and packaging corridors.</p>
+            </div>
+            <div class="enterprise-card">
+                <h3>1 Lakh+ Driver Partners</h3>
+                <p>Permissioned trip workflows, consent-based GPS, and low-bandwidth highway readiness.</p>
+            </div>
+            <div class="enterprise-card">
+                <h3>100% Loading-Only Scope</h3>
+                <p>Focused strictly on commercial loading, cold-chain vehicles, and warehouse-to-dock shifting.</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- SUPPORT VIEW -->
+    <main id="supportView" class="page-view">
+        <div class="hero-switchboard">
+            <h1>Support &amp; Help Center</h1>
+            <p style="color:#CBD5E1; max-width:680px; margin:0 auto;">Dedicated assistance for industrial shippers, fleet owners, drivers, and weighbridge partners.</p>
+            <div class="switchboard-grid">
+                <div class="gateway-card">
+                    <h3>Dispatch &amp; Booking Desk</h3>
+                    <p>Email: support@workwheels.in · Hotline: +91 8934955887</p>
+                </div>
+                <div class="gateway-card">
+                    <h3>NCR Registered Office</h3>
+                    <p>Block-C, Sector 62, Noida, Uttar Pradesh · Corridor Desk: Gurugram, Haryana</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER (Contact column and social links preserved) -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="logo" style="color:var(--pure-white);" onclick="switchView('homeView')">work <span>wheels</span></div>
+                <p style="font-size:13px; color:#94A3B8; margin-top:12px; line-height:1.5;">Loading-only B2B freight and commercial fleet ecosystem for India.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Categories</h4>
+                <ul>
+                    <li onclick="openCategoryFromFooter('truck-loading')" style="cursor:pointer;">Trucks</li>
+                    <li onclick="openCategoryFromFooter('frozen-vehicles')" style="cursor:pointer;">Frozen Product Vehicles</li>
+                    <li onclick="openCategoryFromFooter('packers-movers')" style="cursor:pointer;">Packers &amp; Movers</li>
+                    <li onclick="openCategoryFromFooter('heavy-loading')" style="cursor:pointer;">Heavy Haulage</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Portals</h4>
+                <ul>
+                    <li onclick="switchView('homeView')" style="cursor:pointer;">Work Wheels Home</li>
+                    <li onclick="switchView('enterpriseView')" style="cursor:pointer;">Enterprise</li>
+                    <li onclick="switchView('driverView')" style="cursor:pointer;">Driver</li>
+                    <li onclick="switchView('blogView')" style="cursor:pointer;">Blog</li>
+                    <li onclick="switchView('mechanicView')" style="cursor:pointer;">Mechanic</li>
+                    <li onclick="switchView('aboutView')" style="cursor:pointer;">About Us</li>
+                    <li onclick="switchView('supportView')" style="cursor:pointer;">Support &amp; Help Center</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Industries</h4>
+                <ul>
+                    <li>Steel &amp; Metals</li>
+                    <li>Cement &amp; RMC</li>
+                    <li>FMCG &amp; Cold Chain</li>
+                    <li>Packaging</li>
+                </ul>
+            </div>
+            <div class="footer-col" id="footer-contact">
+                <h4>Contact</h4>
+                <ul>
+                    <li>Email: <a href="mailto:support@workwheels.in">support@workwheels.in</a></li>
+                    <li>Hotline: <a href="tel:+918934955887">+91 8934955887</a></li>
+                    <li>Registered Office: Block-C, Sector 62, Noida, UP (Gurugram NCR Hub)</li>
+                    <li><a onclick="switchView('supportView')" style="cursor:pointer;">Support &amp; Help Center →</a></li>
+                </ul>
+                <div class="social-links" aria-label="Social media links" style="display:flex; gap:10px; margin-top:14px;">
+                    <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c4.56-.93 8-4.96 8-9.8z"/></svg>
+                    </a>
+                    <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                    </a>
+                    <a href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                    </a>
+                    <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14m-.5 15.5v-5.3a3.26 3.26 0 00-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 011.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 001.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 00-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                    </a>
+                    <a href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)" title="X (Twitter)">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 Work Wheels. All Rights Reserved.</span>
+            <span>Commercial Loading Services Only</span>
+        </div>
+    </footer>
+
+    <script>
+        const loadingData = {
+            "truck-loading": {
+                title: "Commercial Loading Trucks",
+                weight: "Payload: 850 kg – 16,000 kg",
+                desc: "Enclosed and open-body loading trucks for industrial cartons, hardware, and regional distribution.",
+                vehicles: [
+                    { name: "Light Commercial Loader", desc: "Fast dock loading for city-to-hub industrial freight." },
+                    { name: "Medium Duty Cargo Truck", desc: "Balanced payload capacity for palletised manufacturing goods." }
+                ]
+            },
+            "frozen-vehicles": {
+                title: "Frozen Product Vehicles",
+                weight: "Payload: 1,000 kg – 12,000 kg (Reefer)",
+                desc: "Insulated and refrigerated loading units for frozen foods, dairy, and regulated cold-chain cargo.",
+                vehicles: [
+                    { name: "Chiller / Freezer Van", desc: "Maintains sub-zero to +4°C loading integrity." }
+                ]
+            },
+            "packers-movers": {
+                title: "Packers & Movers (Commercial Loading)",
+                weight: "Payload: Multi-Tier Inventory & Crates",
+                desc: "Structured loading, wrapping, and warehouse-to-warehouse shifting with manifest checklists.",
+                vehicles: [
+                    { name: "Containerised Shifting Truck", desc: "Weather-sealed loading for equipment and inventory." }
+                ]
+            },
+            "heavy-loading": {
+                title: "Heavy Haulage & Flatbeds",
+                weight: "Payload: 2,500 kg – 25,000+ kg",
+                desc: "High-capacity loading trucks for coils, structural steel, and heavy industrial materials.",
+                vehicles: [
+                    { name: "Multi-Axle / Flatbed Loader", desc: "Engineered for long-haul industrial loading corridors." }
+                ]
+            }
+        };
+
+        let currentView = "homeView";
+
+        function closeCategoriesDropdown() {
+            const dropdown = document.querySelector(".nav-dropdown");
+            if (dropdown) {
+                dropdown.classList.remove("open");
+            }
+        }
+
+        function handleEnterpriseSubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById("entName").value.trim();
+            const email = document.getElementById("entEmail").value.trim();
+            const company = document.getElementById("entCompany").value.trim();
+            const phone = document.getElementById("entPhone").value.trim();
+            const status = document.getElementById("entStatus");
+
+            if (!name || !email || !company || !phone) {
+                status.textContent = "Please fill in all required (*) fields, including Gmail / Work Email.";
+                return;
+            }
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                status.textContent = "Please enter a valid Gmail or work email address.";
+                return;
+            }
+
+            const refId = `ENT-${Math.floor(100000 + Math.random() * 900000)}`;
+            status.textContent = `Enterprise request ${refId} logged for ${company} (${email}).`;
+            event.target.reset();
+        }
+
+        function handleContinueWithGoogle() {
+            const status = document.getElementById("entStatus");
+            status.textContent = "Google Sign-In requires a registered OAuth Client ID and HTTPS origin (client-side stub).";
+        }
+
+        function handleDriverAttachSubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById("drvAttachName").value.trim();
+            const digits = document.getElementById("drvAttachMobile").value.replace(/\D/g, "");
+            const city = document.getElementById("drvAttachCity").value;
+            const vehicle = document.getElementById("drvAttachVehicle").value;
+            const source = document.getElementById("drvAttachSource").value;
+            const status = document.getElementById("drvAttachStatus");
+
+            if (!name) {
+                status.textContent = "Please enter your name.";
+                return;
+            }
+            if (digits.length !== 10) {
+                status.textContent = "Please enter a valid 10-digit mobile number.";
+                return;
+            }
+            if (!vehicle) {
+                status.textContent = "Please select a vehicle.";
+                return;
+            }
+            if (!source) {
+                status.textContent = "Please select where you heard about us.";
+                return;
+            }
+
+            const refId = `DRV-VEH-${Math.floor(100000 + Math.random() * 900000)}`;
+            status.textContent = `Registered ${refId} for ${name} (+91 ${digits}, ${city}, ${vehicle}, ${source}).`;
+            event.target.reset();
+            document.getElementById("drvAttachCity").value = "BANGALORE";
+        }
+
+        function switchView(viewId) {
+            try {
+                closeCategoriesDropdown();
+                document.querySelectorAll(".page-view").forEach((v) => v.classList.remove("active-view"));
+                const el = document.getElementById(viewId);
+                if (el) {
+                    el.classList.add("active-view");
+                    currentView = viewId;
+                }
+                document.querySelectorAll(".nav-links a").forEach((a) => a.classList.remove("active"));
+                const navMap = {
+                    homeView: "nav-home",
+                    enterpriseView: "nav-enterprise",
+                    driverView: "nav-driver",
+                    blogView: "nav-blog",
+                    mechanicView: "nav-mechanic",
+                    aboutView: "nav-about",
+                    supportView: "nav-support"
+                };
+                const activeNav = document.getElementById(navMap[viewId]);
+                if (activeNav) activeNav.classList.add("active");
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            } catch (err) {
+                console.error("View switch error:", err);
+            }
+        }
+
+        function handleHeaderCtaAction() {
+            if (currentView !== "homeView") switchView("homeView");
+            showCategorySection("truck-loading");
+        }
+
+        function openCategoryFromFooter(key) {
+            if (currentView !== "homeView") {
+                switchView("homeView");
+                setTimeout(() => showCategorySection(key), 150);
+            } else {
+                showCategorySection(key);
+            }
+        }
+
+        function triggerServiceSelect(key, el) {
+            if (el && el.parentElement) {
+                el.parentElement.querySelectorAll(".service-box").forEach((b) => b.classList.remove("active"));
+                el.classList.add("active");
+            }
+            showCategorySection(key);
+        }
+
+        function showCategorySection(key) {
+            const cfg = loadingData[key];
+            if (!cfg) return;
+            const hubSelect = document.getElementById("hubSelect");
+            const hub = hubSelect ? hubSelect.value : "Delhi NCR";
+            const titleEl = document.getElementById("catBoxTitle");
+            const panelEl = document.getElementById("categoryContentPanel");
+            const shell = document.getElementById("categorySubViewContainer");
+
+            if (titleEl) titleEl.textContent = `${cfg.title} · ${hub}`;
+            if (panelEl) {
+                panelEl.innerHTML = `
+                    <h2>${cfg.title}</h2>
+                    <div class="weight-badge">${cfg.weight}</div>
+                    <p style="color:#475569; line-height:1.6;">${cfg.desc}</p>
+                    ${cfg.vehicles.map((v) => `
+                        <div class="sub-vehicle-card">
+                            <h4>${v.name}</h4>
+                            <p style="font-size:14px; color:#64748B;">${v.desc}</p>
+                        </div>
+                    `).join("")}
+                `;
+            }
+            if (shell) {
+                shell.style.display = "block";
+                shell.scrollIntoView({ behavior: "smooth" });
+            }
+        }
+
+        function generateLoadingEstimate() {
+            const pickup = document.getElementById("catPickup").value.trim();
+            const drop = document.getElementById("catDrop").value.trim();
+            const payload = Number(document.getElementById("catPayload").value || 0);
+            const box = document.getElementById("dispatchResultBox");
+            if (!box) return;
+
+            if (!pickup || !drop || payload <= 0) {
+                box.style.display = "block";
+                box.textContent = "Please enter pickup, drop, and a valid cargo payload in KG.";
+                return;
+            }
+            const base = 1800 + Math.round(payload * 1.45);
+            box.style.display = "block";
+            box.innerHTML = `<strong>Indicative Loading Quote:</strong> ₹${base.toLocaleString("en-IN")} (excl. GST &amp; toll) for <strong>${payload} kg</strong> from <em>${pickup}</em> to <em>${drop}</em>.`;
+        }
+
+        function handleHeroTrackSubmit(event) {
+            event.preventDefault();
+            const input = document.getElementById("heroTrackingInput");
+            const feedback = document.getElementById("heroTrackingFeedback");
+            const raw = (input ? input.value : "").trim();
+            if (!feedback) return;
+
+            if (!raw) {
+                feedback.style.display = "inline-block";
+                feedback.textContent = "Please enter one or more tracking numbers (e.g., SHP-IND-000125).";
+                return;
+            }
+
+            const ids = raw.split(/[\s,;]+/).filter(Boolean);
+            feedback.style.display = "inline-block";
+            feedback.textContent = `Checking status for ${ids.length} shipment ID${ids.length > 1 ? "s" : ""}: ${ids.join(", ")}`;
+        }
+
+        document.querySelectorAll(".faq-question-premium").forEach((q) => {
+            q.addEventListener("click", () => {
+                q.parentElement.classList.toggle("active");
+            });
+        });
+    </script>
+</body>
+</html>
